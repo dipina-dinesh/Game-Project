@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Escape the Secret Room</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .room {
+      background: #1e1e1e;
+      padding: 30px;
+      width: 400px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px #000;
+    }
+
+    h2 {
+      color: #00d9ff;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 5px;
+      background: #00d9ff;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #00aacc;
+    }
+
+    input {
+      padding: 8px;
+      width: 80%;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      margin-top: 10px;
+      color: #ff7675;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="room">
+    <!-- Level 1 -->
+    <div id="level1">
+      <h2>Level 1: Find the Key</h2>
+      <p>One of these boxes hides the key.</p>
+      <button onclick="findKey()">Box 1</button>
+      <button onclick="findKey()">Box 2</button>
+      <button onclick="findKey(true)">Box 3</button>
+      <p id="keyMsg" class="message"></p>
+    </div>
+
+    <!-- Level 2 -->
+    <div id="level2" class="hidden">
+      <h2>Level 2: Number Lock</h2>
+      <p>Solve: <strong>2 + 3 × 4</strong></p>
+      <input type="number" id="numLock" placeholder="Enter code">
+      <br>
+      <button onclick="checkNumber()">Unlock</button>
+      <p id="numMsg" class="message"></p>
+    </div>
+
+    <!-- Level 3 -->
+    <div id="level3" class="hidden">
+      <h2>Level 3: Guess the Pattern</h2>
+      <p>Which comes next? 🔴 🔵 🔴 🔵 ?</p>
+      <input type="text" id="pattern" placeholder="Your answer">
+      <br>
+      <button onclick="checkPattern()">Submit</button>
+      <p id="patternMsg" class="message"></p>
+    </div>
+
+    <!-- Level 4 -->
+    <div id="level4" class="hidden">
+      <h2>Final Level: Riddle</h2>
+      <p>
+        I have keys but no locks,<br>
+        I have space but no room.<br>
+        What am I?
+      </p>
+      <input type="text" id="riddle" placeholder="Your answer">
+      <br>
+      <button onclick="checkRiddle()">Escape</button>
+      <p id="riddleMsg" class="message"></p>
+    </div>
+
+    <!-- Success -->
+    <div id="success" class="hidden">
+      <h2>🎉 You Escaped!</h2>
+      <p>Congratulations! You solved all puzzles.</p>
+    </div>
+  </div>
+
+  <script>
+    function findKey(correct) {
+      if (correct) {
+        document.getElementById("keyMsg").innerText = "You found the key!";
+        setTimeout(() => {
+          level1.classList.add("hidden");
+          level2.classList.remove("hidden");
+        }, 1000);
+      } else {
+        document.getElementById("keyMsg").innerText = "No key here!";
+      }
+    }
+
+    function checkNumber() {
+      const value = document.getElementById("numLock").value;
+      if (value == 14) {
+        numMsg.innerText = "Lock opened!";
+        setTimeout(() => {
+          level2.classList.add("hidden");
+          level3.classList.remove("hidden");
+        }, 1000);
+      } else {
+        numMsg.innerText = "Wrong code!";
+      }
+    }
+
+    function checkPattern() {
+      const answer = document.getElementById("pattern").value.toLowerCase();
+      if (answer === "red" || answer === "🔴") {
+        patternMsg.innerText = "Correct pattern!";
+        setTimeout(() => {
+          level3.classList.add("hidden");
+          level4.classList.remove("hidden");
+        }, 1000);
+      } else {
+        patternMsg.innerText = "Wrong answer!";
+      }
+    }
+
+    function checkRiddle() {
+      const answer = document.getElementById("riddle").value.toLowerCase();
+      if (answer.includes("keyboard")) {
+        riddleMsg.innerText = "Door unlocked!";
+        setTimeout(() => {
+          level4.classList.add("hidden");
+          success.classList.remove("hidden");
+        }, 1000);
+      } else {
+        riddleMsg.innerText = "Think again!";
+      }
+    }
+  </script>
+
+</body>
+</html>
